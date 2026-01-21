@@ -37,6 +37,7 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from './ui/skeleton';
 import { Textarea } from './ui/textarea';
+import ProductChat from './product-chat';
 
 const productCategories = [
   'jaringan',
@@ -185,25 +186,28 @@ export default function ProductSummaryForm() {
       {isLoading && <LoadingState />}
 
       {summary && !isLoading && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Bot />
-              <span>Ringkasan yang Dihasilkan AI</span>
-            </CardTitle>
-            <CardDescription>
-              Gambaran ringkas tentang detail teknis produk, harga pasar, dan
-              tren.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4 text-sm font-code text-foreground/90">
-              {summary.summary.split('\n').map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Bot />
+                <span>Ringkasan yang Dihasilkan AI</span>
+              </CardTitle>
+              <CardDescription>
+                Gambaran ringkas tentang detail teknis produk, harga pasar, dan
+                tren.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4 text-sm font-code text-foreground/90">
+                {summary.summary.split('\n').map((paragraph, index) => (
+                  <p key={index}>{paragraph}</p>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+          <ProductChat summary={summary.summary} />
+        </div>
       )}
     </div>
   );
