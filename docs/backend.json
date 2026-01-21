@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "Product": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Product",
+      "type": "object",
+      "description": "Represents a product with its technical specifications, market price, and trends.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the product."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the product."
+        },
+        "brand": {
+          "type": "string",
+          "description": "The brand of the product."
+        },
+        "category": {
+          "type": "string",
+          "description": "The category of the product (e.g., networking, data center, drone)."
+        },
+        "technicalSpecifications": {
+          "type": "string",
+          "description": "Detailed technical specifications of the product."
+        },
+        "marketPrice": {
+          "type": "number",
+          "description": "The current market price of the product."
+        },
+        "marketTrend": {
+          "type": "string",
+          "description": "Current market trend for the product."
+        },
+        "comparisonProductIds": {
+          "type": "array",
+          "description": "References to Products for quick comparison. (Relationship: Product N:N Product)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "brand",
+        "category",
+        "technicalSpecifications",
+        "marketPrice",
+        "marketTrend"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/products/{productId}",
+        "definition": {
+          "entityName": "Product",
+          "schema": {
+            "$ref": "#/backend/entities/Product"
+          },
+          "description": "Stores product information including technical specifications, market price, and trends.",
+          "params": [
+            {
+              "name": "productId",
+              "description": "Unique identifier for the product."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to support the Tech Sales AI Assistant application, focusing on efficient product information retrieval and comparison. It leverages structural segregation by storing all products in a single `products` collection to ensure a homogeneous security posture. This simplifies querying and management. Since all products are managed centrally and there's no user-specific data or ownership, authorization independence isn't directly applicable. Therefore, specific data denormalization or membership maps aren't required in this case. This approach facilitates secure list operations (QAPs) because all documents within the `products` collection share the same access requirements, and no filtering based on user roles or permissions is necessary during listing."
+  }
+}
