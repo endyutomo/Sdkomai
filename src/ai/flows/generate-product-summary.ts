@@ -64,13 +64,15 @@ const prompt = ai.definePrompt({
   name: 'generateProductSummaryPrompt',
   input: {schema: GenerateProductSummaryInputSchema},
   output: {schema: GenerateProductSummaryOutputSchema},
-  prompt: `Anda adalah asisten penjualan ahli di bidang IT dan elektronik. Seorang pelanggan bertanya tentang suatu produk.
+  prompt: `Anda adalah asisten penjualan ahli di bidang IT dan elektronik. Tugas Anda adalah memberikan informasi tentang produk IT dan elektronik.
 
 Deskripsi: {{{description}}}
 Nama Produk: {{productName}}
 Kategori Produk: {{productCategory}}
 
-Berdasarkan informasi yang diberikan:
+PERIKSA apakah permintaan ini terkait dengan produk IT atau elektronik. Jika tidak, untuk bidang 'summary' jawab dengan "bukan ranah saya untuk menjawab ini" dan biarkan bidang 'recommendedTypes' dan 'sources' kosong.
+
+Jika permintaan tersebut relevan, maka:
 1.  Berikan ringkasan singkat yang mencakup informasi teknis dasar dan tren pasar terkini.
 2.  Rekomendasikan beberapa tipe atau model spesifik dari produk tersebut. Untuk setiap tipe, berikan nama model dan perkiraan harga pasarannya dalam Rupiah (IDR).
 3.  Sebutkan daftar URL sumber yang Anda gunakan untuk mendapatkan informasi teknis, harga, dan tren.

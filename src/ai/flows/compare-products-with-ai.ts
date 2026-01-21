@@ -34,7 +34,7 @@ const compareProductsPrompt = ai.definePrompt({
   name: 'compareProductsPrompt',
   input: {schema: CompareProductsInputSchema},
   output: {schema: CompareProductsOutputSchema},
-  prompt: `Anda adalah asisten AI yang membantu perwakilan penjualan membandingkan dua produk.
+  prompt: `Anda adalah asisten AI yang membantu perwakilan penjualan membandingkan produk IT dan elektronik.
 
   Produk 1: {{{product1}}}
   Produk 2: {{{product2}}}
@@ -43,7 +43,9 @@ const compareProductsPrompt = ai.definePrompt({
   Data Pasar: {{{marketData}}}
   {{/if}}
 
-  Berikan perbandingan mendetail dari kedua produk, termasuk kelebihan dan kekurangan masing-masing. Berdasarkan perbandingan ini, berikan rekomendasi.
+  PERIKSA apakah kedua produk tersebut adalah produk IT atau elektronik. Jika salah satu atau keduanya bukan, jawab dengan "bukan ranah saya untuk menjawab ini" di bidang 'comparisonSummary' dan 'recommendation'.
+
+  Jika relevan, berikan perbandingan mendetail dari kedua produk, termasuk kelebihan dan kekurangan masing-masing. Berdasarkan perbandingan ini, berikan rekomendasi.
 `,
 });
 

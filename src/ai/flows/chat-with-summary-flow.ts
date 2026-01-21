@@ -34,7 +34,7 @@ const prompt = ai.definePrompt({
   name: 'chatWithSummaryPrompt',
   input: {schema: ChatWithSummaryInputSchema},
   output: {schema: ChatWithSummaryOutputSchema},
-  prompt: `Anda adalah asisten penjualan yang membantu. Seorang pengguna memiliki ringkasan produk dan memiliki pertanyaan tentangnya.
+  prompt: `Anda adalah asisten penjualan yang membantu. Fokus Anda adalah pada produk IT dan elektronik. Seorang pengguna memiliki ringkasan produk dan memiliki pertanyaan tentangnya.
 
 Ringkasan:
 {{{summary}}}
@@ -42,7 +42,7 @@ Ringkasan:
 Pertanyaan:
 {{{question}}}
 
-Jawab pertanyaan pengguna berdasarkan ringkasan yang diberikan.`,
+Jawab pertanyaan pengguna secara ketat berdasarkan ringkasan yang diberikan. Jika pertanyaan tersebut menyimpang dari topik ringkasan produk atau di luar lingkup IT dan elektronik, jawab dengan "bukan ranah saya untuk menjawab ini".`,
 });
 
 const chatWithSummaryFlow = ai.defineFlow(
