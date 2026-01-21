@@ -40,16 +40,20 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 asChild
               >
                 <Link href="/">
-                  {isLoaded && settings.logo ? (
-                    <Image
-                      src={settings.logo}
-                      alt="Company Logo"
-                      width={24}
-                      height={24}
-                      className="object-contain rounded-sm"
-                    />
+                  {isLoaded ? (
+                    settings.logo ? (
+                      <Image
+                        src={settings.logo}
+                        alt="Company Logo"
+                        width={24}
+                        height={24}
+                        className="object-contain rounded-sm"
+                      />
+                    ) : (
+                      <Icons.logo className="h-6 w-6 text-primary" />
+                    )
                   ) : (
-                    <Icons.logo className="h-6 w-6 text-primary" />
+                    <Skeleton className="h-6 w-6 rounded-sm" />
                   )}
                 </Link>
               </Button>
