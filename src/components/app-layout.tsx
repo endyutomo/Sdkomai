@@ -1,6 +1,12 @@
 'use client';
 
-import { GitCompareArrows, Info, Wrench, Settings } from 'lucide-react';
+import {
+  GitCompareArrows,
+  Info,
+  Wrench,
+  Settings,
+  BookMarked,
+} from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
@@ -68,6 +74,14 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   <Link href="/solusi">
                     <Wrench />
                     <span>Solusi</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild tooltip="Katalog">
+                  <Link href="https://catalogsdkom.vercel.app/" target="_blank">
+                    <BookMarked />
+                    <span>Katalog</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
