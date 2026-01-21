@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -39,6 +39,14 @@ import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from './ui/skeleton';
 import { Textarea } from './ui/textarea';
 import ProductChat from './product-chat';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
 
 const productCategories = [
   'jaringan',
@@ -52,9 +60,7 @@ const productCategories = [
 ] as const;
 
 const formSchema = z.object({
-  description: z
-    .string()
-    .min(1, { message: 'Harap berikan deskripsi.' }),
+  description: z.string().min(1, { message: 'Harap berikan deskripsi.' }),
   productName: z
     .string()
     .min(2, { message: 'Nama produk harus minimal 2 karakter.' }),
@@ -95,6 +101,15 @@ export default function ProductSummaryForm() {
       setIsLoading(false);
     }
   }
+
+  const summaryForChat = useMemo(() => {
+    if (!summary) return '';
+    const recommendations =
+      summary.recommendedTypes
+        ?.map(t => `- ${t.name}: ${t.price}`)
+        .join('\n') || 'Tidak ada.';
+    return `${summary.summary}\n\nRekomendasi Tipe dan Harga:\n${recommendations}`;
+  }, [summary]);
 
   return (
     <div className="space-y-8">
@@ -195,8 +210,8 @@ export default function ProductSummaryForm() {
                 <span>Ringkasan yang Dihasilkan AI</span>
               </CardTitle>
               <CardDescription>
-                Gambaran ringkas tentang detail teknis produk, harga pasar, dan
-                tren.
+                Gambaran ringkas tentang detail teknis, rekomendasi tipe, harga
+                pasar, dan tren.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -215,11 +230,44 @@ export default function ProductSummaryForm() {
                   {summary.summary.split('\n').map((paragraph, index) => (
                     <p key={index}>{paragraph}</p>
                   ))}
+
+                  {summary.recommendedTypes &&
+                    summary.recommendedTypes.length > 0 && (
+                      <div className="mt-6">
+                        <h3 className="text-lg font-semibold mb-2 font-headline">
+                          Rekomendasi Tipe & Harga
+                        </h3>
+                        <Card className="bg-muted/50">
+                          <Table>
+                            <TableHeader>
+                              <TableRow>
+                                <TableHead>Tipe/Model</TableHead>
+                                <TableHead className="text-right">
+                                  Perkiraan Harga
+                                </TableHead>
+                              </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                              {summary.recommendedTypes.map((item, index) => (
+                                <TableRow key={index}>
+                                  <TableCell className="font-medium">
+                                    {item.name}
+                                  </TableCell>
+                                  <TableCell className="text-right font-code">
+                                    {item.price}
+                                  </TableCell>
+                                </TableRow>
+                              ))}
+                            </TableBody>
+                          </Table>
+                        </Card>
+                      </div>
+                    )}
                 </div>
               </div>
             </CardContent>
           </Card>
-          <ProductChat summary={summary.summary} />
+          <ProductChat summary={summaryForChat} />
         </div>
       )}
     </div>

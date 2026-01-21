@@ -30,7 +30,19 @@ const GenerateProductSummaryOutputSchema = z.object({
   summary: z
     .string()
     .describe(
-      'Ringkasan produk, termasuk informasi teknis, harga pasar, dan tren saat ini.'
+      'Ringkasan produk, termasuk informasi teknis dan tren pasar saat ini.'
+    ),
+  recommendedTypes: z
+    .array(
+      z.object({
+        name: z
+          .string()
+          .describe('Nama/model tipe produk yang direkomendasikan.'),
+        price: z.string().describe('Perkiraan harga pasar untuk tipe ini.'),
+      })
+    )
+    .describe(
+      'Daftar tipe atau model produk yang direkomendasikan beserta harganya.'
     ),
   imageUrl: z
     .string()
@@ -64,11 +76,13 @@ Deskripsi: {{{description}}}
 Nama Produk: {{productName}}
 Kategori Produk: {{productCategory}}
 
-Berdasarkan informasi yang diberikan, berikan ringkasan singkat yang mencakup informasi teknis dasar, harga pasar saat ini, dan tren pasar terkini. Fokus pada informasi yang relevan dengan percakapan penjualan.
+Berdasarkan informasi yang diberikan:
+1.  Berikan ringkasan singkat yang mencakup informasi teknis dasar dan tren pasar terkini.
+2.  Rekomendasikan beberapa tipe atau model spesifik dari produk tersebut. Untuk setiap tipe, berikan nama model dan perkiraan harga pasarannya dalam Rupiah (IDR).
+3.  Berikan URL gambar placeholder untuk produk tersebut. Gunakan format: 'https://picsum.photos/seed/<nomor acak>/600/400'.
+4.  Berikan petunjuk gambar (satu atau dua kata kunci) yang relevan untuk produk tersebut yang dapat digunakan untuk mencari gambar di Unsplash.
 
-Selain ringkasan, berikan juga:
-1.  URL gambar placeholder untuk produk tersebut. Gunakan format: 'https://picsum.photos/seed/<nomor acak>/600/400'.
-2.  Petunjuk gambar (satu atau dua kata kunci) yang relevan untuk produk tersebut yang dapat digunakan untuk mencari gambar di Unsplash.`,
+Fokus pada informasi yang relevan dengan percakapan penjualan. Pastikan harga yang diberikan dalam format mata uang Rupiah (contoh: "Rp 1.500.000").`,
 });
 
 const generateProductSummaryFlow = ai.defineFlow(
