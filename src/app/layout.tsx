@@ -6,6 +6,13 @@ import { Providers } from '@/components/providers';
 export const metadata: Metadata = {
   title: 'Asisten Penjualan AI Teknologi',
   description: 'Asisten bertenaga AI untuk para profesional penjualan TI dan elektronik.',
+  manifest: '/manifest.json',
+  themeColor: '#4C4F9E',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'Asisten AI',
+  },
 };
 
 export default function RootLayout({

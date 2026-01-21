@@ -1,0 +1,17 @@
+{
+  "name": "Asisten Penjualan AI Teknologi",
+  "short_name": "Asisten AI",
+  "description": "Asisten bertenaga AI untuk para profesional penjualan TI dan elektronik.",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F7FA",
+  "theme_color": "#4C4F9E"
+}
