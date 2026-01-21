@@ -39,6 +39,9 @@ const GenerateProductSummaryOutputSchema = z.object({
           .string()
           .describe('Nama/model tipe produk yang direkomendasikan.'),
         price: z.string().describe('Perkiraan harga pasar untuk tipe ini.'),
+        technicalSpec: z
+          .string()
+          .describe('Ringkasan spesifikasi teknis untuk tipe ini.'),
       })
     )
     .describe(
@@ -57,7 +60,8 @@ export type GenerateProductSummaryOutput = z.infer<
 export async function generateProductSummary(
   input: GenerateProductSummaryInput
 ): Promise<GenerateProductSummaryOutput> {
-  return generateProductSummaryFlow(input);
+  const result = await generateProductSummaryFlow(input);
+  return result;
 }
 
 const prompt = ai.definePrompt({
@@ -74,7 +78,7 @@ PERIKSA apakah permintaan ini terkait dengan produk IT atau elektronik. Jika tid
 
 Jika permintaan tersebut relevan, maka:
 1.  Berikan ringkasan singkat yang mencakup informasi teknis dasar dan tren pasar terkini.
-2.  Rekomendasikan beberapa tipe atau model spesifik dari produk tersebut. Untuk setiap tipe, berikan nama model dan perkiraan harga pasarannya dalam Rupiah (IDR).
+2.  Rekomendasikan beberapa tipe atau model spesifik dari produk tersebut. Untuk setiap tipe, berikan nama model, perkiraan harga pasarannya dalam Rupiah (IDR), dan ringkasan spesifikasi teknisnya.
 3.  Sebutkan daftar URL sumber yang Anda gunakan untuk mendapatkan informasi teknis, harga, dan tren.
 
 Fokus pada informasi yang relevan dengan percakapan penjualan. Pastikan harga yang diberikan dalam format mata uang Rupiah (contoh: "Rp 1.500.000").`,

@@ -39,13 +39,11 @@ import { Skeleton } from './ui/skeleton';
 import { Textarea } from './ui/textarea';
 import ProductChat from './product-chat';
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table';
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
 
 const productCategories = [
   'jaringan',
@@ -105,11 +103,14 @@ export default function ProductSummaryForm() {
     if (!summary) return '';
     const recommendations =
       summary.recommendedTypes
-        ?.map(t => `- ${t.name}: ${t.price}`)
-        .join('\n') || 'Tidak ada.';
+        ?.map(
+          t =>
+            `- ${t.name}: ${t.price}\nSpesifikasi: ${t.technicalSpec}`
+        )
+        .join('\n\n') || 'Tidak ada.';
     const sources =
       summary.sources?.map(s => `- ${s}`).join('\n') || 'Tidak ada.';
-    return `${summary.summary}\n\nRekomendasi Tipe dan Harga:\n${recommendations}\n\nSumber:\n${sources}`;
+    return `${summary.summary}\n\nRekomendasi Tipe, Harga, dan Spesifikasi:\n${recommendations}\n\nSumber:\n${sources}`;
   }, [summary]);
 
   return (
@@ -227,30 +228,35 @@ export default function ProductSummaryForm() {
                       <h3 className="text-lg font-semibold mb-2 font-headline">
                         Rekomendasi Tipe & Harga
                       </h3>
-                      <Card className="bg-muted/50">
-                        <Table>
-                          <TableHeader>
-                            <TableRow>
-                              <TableHead>Tipe/Model</TableHead>
-                              <TableHead className="text-right">
-                                Perkiraan Harga
-                              </TableHead>
-                            </TableRow>
-                          </TableHeader>
-                          <TableBody>
-                            {summary.recommendedTypes.map((item, index) => (
-                              <TableRow key={index}>
-                                <TableCell className="font-medium">
+                      <Accordion
+                        type="single"
+                        collapsible
+                        className="w-full rounded-md border"
+                      >
+                        {summary.recommendedTypes.map((item, index) => (
+                          <AccordionItem
+                            value={`item-${index}`}
+                            key={index}
+                            className="px-4"
+                          >
+                            <AccordionTrigger>
+                              <div className="flex w-full items-center justify-between text-left">
+                                <span className="font-medium flex-1 pr-4">
                                   {item.name}
-                                </TableCell>
-                                <TableCell className="text-right font-code">
+                                </span>
+                                <span className="font-code text-primary whitespace-nowrap">
                                   {item.price}
-                                </TableCell>
-                              </TableRow>
-                            ))}
-                          </TableBody>
-                        </Table>
-                      </Card>
+                                </span>
+                              </div>
+                            </AccordionTrigger>
+                            <AccordionContent>
+                              <div className="prose prose-sm dark:prose-invert whitespace-pre-wrap font-code text-muted-foreground pt-2">
+                                {item.technicalSpec}
+                              </div>
+                            </AccordionContent>
+                          </AccordionItem>
+                        ))}
+                      </Accordion>
                     </div>
                   )}
                 {summary.sources && summary.sources.length > 0 && (
