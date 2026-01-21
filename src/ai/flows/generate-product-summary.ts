@@ -46,13 +46,14 @@ const GenerateProductSummaryOutputSchema = z.object({
     ),
   imageUrl: z
     .string()
+    .url()
     .describe(
       "URL gambar produk dari Unsplash. Format: 'https://source.unsplash.com/600x400/?<kata-kunci>'"
     ),
   imageHint: z
     .string()
     .describe(
-      "Petunjuk pencarian gambar (satu atau dua kata) untuk produk. Contoh: 'network switch'."
+      "Petunjuk pencarian gambar (satu atau dua kata kunci) untuk produk. Contoh: 'network switch'."
     ),
 });
 export type GenerateProductSummaryOutput = z.infer<
@@ -78,8 +79,8 @@ Kategori Produk: {{productCategory}}
 Berdasarkan informasi yang diberikan:
 1.  Berikan ringkasan singkat yang mencakup informasi teknis dasar dan tren pasar terkini.
 2.  Rekomendasikan beberapa tipe atau model spesifik dari produk tersebut. Untuk setiap tipe, berikan nama model dan perkiraan harga pasarannya dalam Rupiah (IDR).
-3.  Berikan URL gambar produk yang relevan dari Unsplash untuk mewakili produk. Gunakan format: 'https://source.unsplash.com/600x400/?<kata kunci yang relevan>'. Gunakan kata kunci yang sangat spesifik dan relevan dari nama produk dan kategori. Contoh: untuk 'Cisco Catalyst 9300', gunakan kata kunci 'network switch'.
-4.  Berikan petunjuk gambar (satu atau dua kata kunci) yang relevan untuk produk tersebut yang dapat digunakan untuk mencari gambar di Unsplash. Ini harus menjadi kata kunci yang sama yang digunakan di URL gambar.
+3.  Berikan URL gambar produk yang relevan dari Unsplash untuk mewakili produk. Gunakan format: 'https://source.unsplash.com/600x400/?<kata-kunci>'. Ganti spasi pada kata kunci dengan koma. Contoh: untuk 'network switch', URL harus menggunakan 'network,switch'.
+4.  Berikan petunjuk gambar (satu atau dua kata kunci) yang relevan untuk produk tersebut. Ini harus berupa kata kunci asli dengan spasi. Contoh: 'network switch'.
 
 Fokus pada informasi yang relevan dengan percakapan penjualan. Pastikan harga yang diberikan dalam format mata uang Rupiah (contoh: "Rp 1.500.000").`,
 });
