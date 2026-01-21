@@ -10,7 +10,15 @@ import React, {
 } from 'react';
 
 type ThemeMode = 'light' | 'dark';
-type ColorTheme = 'default' | 'green' | 'orange';
+type ColorTheme =
+  | 'default'
+  | 'green'
+  | 'orange'
+  | 'green-dark'
+  | 'teal'
+  | 'red'
+  | 'pink'
+  | 'blue-dark';
 type FontFamily = 'inter' | 'sourceCodePro';
 type FontSize = 'sm' | 'md' | 'lg';
 type FontColor = 'default' | 'slate' | 'zinc';

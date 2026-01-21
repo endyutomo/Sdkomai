@@ -48,6 +48,11 @@ const colorThemes = [
   { name: 'default', bg: 'bg-primary' },
   { name: 'green', bg: 'bg-[hsl(142,76%,36%)]' },
   { name: 'orange', bg: 'bg-[hsl(25,95%,53%)]' },
+  { name: 'green-dark', bg: 'bg-[hsl(150,50%,28%)]' },
+  { name: 'teal', bg: 'bg-[hsl(170,65%,40%)]' },
+  { name: 'red', bg: 'bg-[hsl(0,72%,51%)]' },
+  { name: 'pink', bg: 'bg-[hsl(340,82%,52%)]' },
+  { name: 'blue-dark', bg: 'bg-[hsl(215,60%,45%)]' },
 ];
 
 const fontColorThemes = [
@@ -175,7 +180,7 @@ export default function SettingsForm() {
               value={settings.colorTheme}
               onValueChange={(value) =>
                 saveSettings({
-                  colorTheme: value as 'default' | 'green' | 'orange',
+                  colorTheme: value as any,
                 })
               }
               className="flex flex-wrap gap-4"

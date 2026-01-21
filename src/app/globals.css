@@ -145,6 +145,81 @@
     --sidebar-primary: 25 85% 63%;
     --sidebar-accent-foreground: 25 85% 63%;
   }
+
+  :root[data-theme='green-dark'] {
+    --primary: 150 50% 28%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 150 50% 28%;
+    --sidebar-primary: 150 50% 28%;
+    --sidebar-accent-foreground: 150 50% 28%;
+  }
+  .dark[data-theme='green-dark'] {
+    --primary: 150 40% 38%;
+    --primary-foreground: 0 0% 10%;
+    --ring: 150 40% 38%;
+    --sidebar-primary: 150 40% 38%;
+    --sidebar-accent-foreground: 150 40% 38%;
+  }
+
+  :root[data-theme='teal'] {
+    --primary: 170 65% 40%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 170 65% 40%;
+    --sidebar-primary: 170 65% 40%;
+    --sidebar-accent-foreground: 170 65% 40%;
+  }
+  .dark[data-theme='teal'] {
+    --primary: 170 55% 50%;
+    --primary-foreground: 0 0% 10%;
+    --ring: 170 55% 50%;
+    --sidebar-primary: 170 55% 50%;
+    --sidebar-accent-foreground: 170 55% 50%;
+  }
+
+  :root[data-theme='red'] {
+    --primary: 0 72% 51%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 0 72% 51%;
+    --sidebar-primary: 0 72% 51%;
+    --sidebar-accent-foreground: 0 72% 51%;
+  }
+  .dark[data-theme='red'] {
+    --primary: 0 72% 61%;
+    --primary-foreground: 0 0% 10%;
+    --ring: 0 72% 61%;
+    --sidebar-primary: 0 72% 61%;
+    --sidebar-accent-foreground: 0 72% 61%;
+  }
+
+  :root[data-theme='pink'] {
+    --primary: 340 82% 52%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 340 82% 52%;
+    --sidebar-primary: 340 82% 52%;
+    --sidebar-accent-foreground: 340 82% 52%;
+  }
+  .dark[data-theme='pink'] {
+    --primary: 340 82% 62%;
+    --primary-foreground: 0 0% 10%;
+    --ring: 340 82% 62%;
+    --sidebar-primary: 340 82% 62%;
+    --sidebar-accent-foreground: 340 82% 62%;
+  }
+
+  :root[data-theme='blue-dark'] {
+    --primary: 215 60% 45%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 215 60% 45%;
+    --sidebar-primary: 215 60% 45%;
+    --sidebar-accent-foreground: 215 60% 45%;
+  }
+  .dark[data-theme='blue-dark'] {
+    --primary: 215 50% 55%;
+    --primary-foreground: 0 0% 10%;
+    --ring: 215 50% 55%;
+    --sidebar-primary: 215 50% 55%;
+    --sidebar-accent-foreground: 215 50% 55%;
+  }
 }
 
 @layer base {
