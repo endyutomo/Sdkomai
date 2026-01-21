@@ -46,7 +46,6 @@ const GenerateProductSummaryOutputSchema = z.object({
     ),
   imageUrl: z
     .string()
-    .url()
     .describe(
       "URL gambar produk dari Unsplash. Format: 'https://source.unsplash.com/600x400/?<kata-kunci>'"
     ),
@@ -93,6 +92,17 @@ const generateProductSummaryFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await prompt(input);
+
+    if (output && output.imageUrl) {
+      // Sanitize the URL to prevent errors with spaces in the query.
+      const urlParts = output.imageUrl.split('?');
+      if (urlParts.length === 2) {
+        const baseUrl = urlParts[0];
+        const query = urlParts[1].replace(/\s/g, ',');
+        output.imageUrl = `${baseUrl}?${query}`;
+      }
+    }
+
     return output!;
   }
 );
