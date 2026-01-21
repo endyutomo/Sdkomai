@@ -116,7 +116,9 @@ export default function ProductSummaryForm() {
       summary.recommendedTypes
         ?.map(t => `- ${t.name}: ${t.price}`)
         .join('\n') || 'Tidak ada.';
-    return `${summary.summary}\n\nRekomendasi Tipe dan Harga:\n${recommendations}`;
+    const sources =
+      summary.sources?.map(s => `- ${s}`).join('\n') || 'Tidak ada.';
+    return `${summary.summary}\n\nRekomendasi Tipe dan Harga:\n${recommendations}\n\nSumber:\n${sources}`;
   }, [summary]);
 
   return (
@@ -304,6 +306,27 @@ export default function ProductSummaryForm() {
                         </Card>
                       </div>
                     )}
+                  {summary.sources && summary.sources.length > 0 && (
+                    <div className="mt-6">
+                      <h3 className="text-lg font-semibold mb-2 font-headline">
+                        Sumber
+                      </h3>
+                      <ul className="list-disc list-inside space-y-1 text-sm">
+                        {summary.sources.map((source, index) => (
+                          <li key={index}>
+                            <a
+                              href={source}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-primary underline hover:text-primary/80 break-all"
+                            >
+                              {source}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               </div>
             </CardContent>

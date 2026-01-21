@@ -54,6 +54,11 @@ const GenerateProductSummaryOutputSchema = z.object({
     .describe(
       "Petunjuk pencarian gambar (satu atau dua kata kunci) untuk produk. Contoh: 'network switch'."
     ),
+  sources: z
+    .array(z.string())
+    .describe(
+      'Daftar URL sumber yang digunakan untuk membuat ringkasan dan rekomendasi.'
+    ),
 });
 export type GenerateProductSummaryOutput = z.infer<
   typeof GenerateProductSummaryOutputSchema
@@ -80,6 +85,7 @@ Berdasarkan informasi yang diberikan:
 2.  Rekomendasikan beberapa tipe atau model spesifik dari produk tersebut. Untuk setiap tipe, berikan nama model dan perkiraan harga pasarannya dalam Rupiah (IDR).
 3.  Berikan URL gambar produk yang relevan dari Unsplash untuk mewakili produk. Gunakan format: 'https://source.unsplash.com/600x400/?<kata-kunci>'. Ganti spasi pada kata kunci dengan koma. Contoh: untuk 'network switch', URL harus menggunakan 'network,switch'.
 4.  Berikan petunjuk gambar (satu atau dua kata kunci) yang relevan untuk produk tersebut. Ini harus berupa kata kunci asli dengan spasi. Contoh: 'network switch'.
+5.  Sebutkan daftar URL sumber yang Anda gunakan untuk mendapatkan informasi teknis, harga, dan tren.
 
 Fokus pada informasi yang relevan dengan percakapan penjualan. Pastikan harga yang diberikan dalam format mata uang Rupiah (contoh: "Rp 1.500.000").`,
 });
