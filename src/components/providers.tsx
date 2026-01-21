@@ -11,12 +11,18 @@ import React, {
 
 type ThemeMode = 'light' | 'dark';
 type ColorTheme = 'default' | 'green' | 'orange';
+type FontFamily = 'inter' | 'sourceCodePro';
+type FontSize = 'sm' | 'md' | 'lg';
+type FontColor = 'default' | 'slate' | 'zinc';
 
 type Settings = {
   companyName: string;
   logo: string | null;
   themeMode: ThemeMode;
   colorTheme: ColorTheme;
+  fontFamily: FontFamily;
+  fontSize: FontSize;
+  fontColor: FontColor;
 };
 
 type SettingsContextType = {
@@ -42,21 +48,38 @@ const defaultSettings: Settings = {
   logo: null,
   themeMode: 'light',
   colorTheme: 'default',
+  fontFamily: 'inter',
+  fontSize: 'md',
+  fontColor: 'default',
 };
 
 export function SettingsProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState<Settings>(defaultSettings);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  const applyTheme = useCallback(
-    (themeMode: ThemeMode, colorTheme: ColorTheme) => {
-      const root = document.documentElement;
-      root.classList.remove('light', 'dark');
-      root.classList.add(themeMode);
-      root.setAttribute('data-theme', colorTheme);
-    },
-    []
-  );
+  const applySettings = useCallback((settingsToApply: Settings) => {
+    const root = document.documentElement;
+    root.classList.remove('light', 'dark');
+    root.classList.add(settingsToApply.themeMode);
+    root.setAttribute('data-theme', settingsToApply.colorTheme);
+    root.setAttribute('data-font-color', settingsToApply.fontColor);
+
+    if (settingsToApply.fontFamily === 'inter') {
+      root.style.setProperty('--font-body', 'var(--font-inter)');
+      root.style.setProperty('--font-headline', 'var(--font-inter)');
+    } else if (settingsToApply.fontFamily === 'sourceCodePro') {
+      root.style.setProperty('--font-body', 'var(--font-source-code-pro)');
+      root.style.setProperty('--font-headline', 'var(--font-source-code-pro)');
+    }
+
+    if (settingsToApply.fontSize === 'sm') {
+      root.style.fontSize = '14px';
+    } else if (settingsToApply.fontSize === 'md') {
+      root.style.fontSize = '16px';
+    } else if (settingsToApply.fontSize === 'lg') {
+      root.style.fontSize = '18px';
+    }
+  }, []);
 
   useEffect(() => {
     let storedSettings;
@@ -66,15 +89,14 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       // localStorage not available
     }
 
-    if (storedSettings) {
-      const parsedSettings = JSON.parse(storedSettings);
-      setSettings(parsedSettings);
-      applyTheme(parsedSettings.themeMode, parsedSettings.colorTheme);
-    } else {
-      applyTheme(defaultSettings.themeMode, defaultSettings.colorTheme);
-    }
+    const initialSettings = storedSettings
+      ? { ...defaultSettings, ...JSON.parse(storedSettings) }
+      : defaultSettings;
+
+    setSettings(initialSettings);
+    applySettings(initialSettings);
     setIsLoaded(true);
-  }, [applyTheme]);
+  }, [applySettings]);
 
   const saveSettings = (newSettings: Partial<Settings>) => {
     setSettings((prevSettings) => {
@@ -84,7 +106,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       } catch (e) {
         // localStorage not available
       }
-      applyTheme(updatedSettings.themeMode, updatedSettings.colorTheme);
+      applySettings(updatedSettings);
       return updatedSettings;
     });
   };

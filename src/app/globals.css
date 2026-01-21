@@ -38,6 +38,28 @@
     --sidebar-accent-foreground: 231 48% 48%;
     --sidebar-border: 225 20% 85%;
     --sidebar-ring: 231 48% 48%;
+    --font-inter: 'Inter';
+    --font-source-code-pro: 'Source Code Pro';
+    --font-body: var(--font-inter);
+    --font-headline: var(--font-inter);
+  }
+
+  :root[data-font-color='slate'] {
+    --foreground: 222 18% 35%;
+    --card-foreground: 222 18% 35%;
+    --popover-foreground: 222 18% 35%;
+    --secondary-foreground: 222 18% 35%;
+    --muted-foreground: 222 18% 55%;
+    --sidebar-foreground: 222 18% 35%;
+  }
+
+  :root[data-font-color='zinc'] {
+    --foreground: 240 5% 34%;
+    --card-foreground: 240 5% 34%;
+    --popover-foreground: 240 5% 34%;
+    --secondary-foreground: 240 5% 34%;
+    --muted-foreground: 240 5% 54%;
+    --sidebar-foreground: 240 5% 34%;
   }
 
   .dark,
@@ -74,6 +96,24 @@
     --sidebar-accent-foreground: 231 48% 58%;
     --sidebar-border: 220 13% 18%;
     --sidebar-ring: 231 48% 58%;
+  }
+
+  .dark[data-font-color='slate'] {
+    --foreground: 220 10% 75%;
+    --card-foreground: 220 10% 75%;
+    --popover-foreground: 220 10% 75%;
+    --secondary-foreground: 220 10% 75%;
+    --muted-foreground: 220 10% 60%;
+    --sidebar-foreground: 220 10% 75%;
+  }
+
+  .dark[data-font-color='zinc'] {
+    --foreground: 240 4% 65%;
+    --card-foreground: 240 4% 65%;
+    --popover-foreground: 240 4% 65%;
+    --secondary-foreground: 240 4% 65%;
+    --muted-foreground: 240 4% 55%;
+    --sidebar-foreground: 240 4% 65%;
   }
 
   :root[data-theme='green'] {

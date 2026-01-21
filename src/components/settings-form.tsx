@@ -22,7 +22,15 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { Paintbrush, Building, Moon, Sun } from 'lucide-react';
+import {
+  Paintbrush,
+  Building,
+  Moon,
+  Sun,
+  Type,
+  Text,
+  Palette,
+} from 'lucide-react';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { cn } from '@/lib/utils';
@@ -40,6 +48,12 @@ const colorThemes = [
   { name: 'default', bg: 'bg-primary' },
   { name: 'green', bg: 'bg-[hsl(142,76%,36%)]' },
   { name: 'orange', bg: 'bg-[hsl(25,95%,53%)]' },
+];
+
+const fontColorThemes = [
+  { name: 'default', bg: 'bg-foreground' },
+  { name: 'slate', bg: 'bg-[hsl(222,18%,35%)] dark:bg-[hsl(220,10%,75%)]' },
+  { name: 'zinc', bg: 'bg-[hsl(240,5%,34%)] dark:bg-[hsl(240,4%,65%)]' },
 ];
 
 export default function SettingsForm() {
@@ -188,6 +202,106 @@ export default function SettingsForm() {
                     <div
                       className={cn('h-8 w-8 rounded-full', theme.bg)}
                     />
+                  </div>
+                </Label>
+              ))}
+            </RadioGroup>
+          </div>
+          <div className="space-y-2">
+            <Label className="flex items-center gap-2">
+              <Type /> Jenis Huruf
+            </Label>
+            <RadioGroup
+              value={settings.fontFamily}
+              onValueChange={(value) =>
+                saveSettings({ fontFamily: value as any })
+              }
+              className="flex gap-4"
+            >
+              <Label
+                htmlFor="font-inter"
+                className="flex cursor-pointer items-center gap-2 rounded-md border p-3 has-[input:checked]:border-primary"
+              >
+                <RadioGroupItem value="inter" id="font-inter" /> Inter
+              </Label>
+              <Label
+                htmlFor="font-source-code-pro"
+                className="font-code flex cursor-pointer items-center gap-2 rounded-md border p-3 has-[input:checked]:border-primary"
+              >
+                <RadioGroupItem
+                  value="sourceCodePro"
+                  id="font-source-code-pro"
+                />{' '}
+                Source Code Pro
+              </Label>
+            </RadioGroup>
+          </div>
+
+          <div className="space-y-2">
+            <Label className="flex items-center gap-2">
+              <Text /> Ukuran Huruf
+            </Label>
+            <RadioGroup
+              value={settings.fontSize}
+              onValueChange={(value) =>
+                saveSettings({ fontSize: value as any })
+              }
+              className="flex gap-4"
+            >
+              <Label
+                htmlFor="font-size-sm"
+                className="flex cursor-pointer items-center gap-2 rounded-md border p-3 has-[input:checked]:border-primary text-sm"
+              >
+                <RadioGroupItem value="sm" id="font-size-sm" /> Kecil
+              </Label>
+              <Label
+                htmlFor="font-size-md"
+                className="flex cursor-pointer items-center gap-2 rounded-md border p-3 has-[input:checked]:border-primary text-base"
+              >
+                <RadioGroupItem value="md" id="font-size-md" /> Normal
+              </Label>
+              <Label
+                htmlFor="font-size-lg"
+                className="flex cursor-pointer items-center gap-2 rounded-md border p-3 has-[input:checked]:border-primary text-lg"
+              >
+                <RadioGroupItem value="lg" id="font-size-lg" /> Besar
+              </Label>
+            </RadioGroup>
+          </div>
+
+          <div className="space-y-2">
+            <Label className="flex items-center gap-2">
+              <Palette /> Warna Huruf
+            </Label>
+            <RadioGroup
+              value={settings.fontColor}
+              onValueChange={(value) =>
+                saveSettings({
+                  fontColor: value as any,
+                })
+              }
+              className="flex flex-wrap gap-4"
+            >
+              {fontColorThemes.map((theme) => (
+                <Label
+                  key={theme.name}
+                  htmlFor={`font-color-${theme.name}`}
+                  className="relative cursor-pointer"
+                >
+                  <RadioGroupItem
+                    value={theme.name}
+                    id={`font-color-${theme.name}`}
+                    className="sr-only"
+                  />
+                  <div
+                    className={cn(
+                      'flex h-10 w-10 items-center justify-center rounded-full border-2',
+                      settings.fontColor === theme.name
+                        ? 'border-ring'
+                        : 'border-transparent'
+                    )}
+                  >
+                    <div className={cn('h-8 w-8 rounded-full', theme.bg)} />
                   </div>
                 </Label>
               ))}
