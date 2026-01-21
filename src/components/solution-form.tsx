@@ -1,15 +1,30 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Bot, Loader2, Wrench, History, Trash2 } from 'lucide-react';
+import {
+  collection,
+  query,
+  orderBy,
+  limit,
+  serverTimestamp,
+  writeBatch,
+  getDocs,
+} from 'firebase/firestore';
 
 import {
   generateSolution,
   GenerateSolutionOutput,
 } from '@/ai/flows/generate-solution-flow';
+import {
+  useFirebase,
+  useCollection,
+  addDocumentNonBlocking,
+  useMemoFirebase,
+} from '@/firebase';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -39,16 +54,35 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 type HistoryItem = {
-    id: number;
-    query: FormValues;
-    result: GenerateSolutionOutput;
+  id: string;
+  query: FormValues;
+  result: GenerateSolutionOutput;
+  createdAt: any;
 };
 
 export default function SolutionForm() {
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState<GenerateSolutionOutput | null>(null);
-  const [history, setHistory] = useState<HistoryItem[]>([]);
   const { toast } = useToast();
+  const { firestore, user } = useFirebase();
+
+  const historyCollectionRef = useMemoFirebase(
+    () =>
+      firestore && user
+        ? query(
+            collection(firestore, 'users', user.uid, 'solutionSearches'),
+            orderBy('createdAt', 'desc'),
+            limit(10)
+          )
+        : null,
+    [firestore, user]
+  );
+
+  const {
+    data: history,
+    isLoading: isHistoryLoading,
+    error: historyError,
+  } = useCollection<HistoryItem>(historyCollectionRef);
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -57,17 +91,6 @@ export default function SolutionForm() {
     },
   });
 
-  useEffect(() => {
-    try {
-      const storedHistory = localStorage.getItem('solution-history');
-      if (storedHistory) {
-        setHistory(JSON.parse(storedHistory));
-      }
-    } catch (e) {
-      console.error('Gagal memuat riwayat dari localStorage', e);
-    }
-  }, []);
-
   async function onSubmit(values: FormValues) {
     setIsLoading(true);
     setResult(null);
@@ -75,18 +98,19 @@ export default function SolutionForm() {
       const apiResult = await generateSolution(values);
       setResult(apiResult);
 
-      setHistory(prevHistory => {
-        const newHistoryItem = { id: Date.now(), query: values, result: apiResult };
-        const filteredHistory = prevHistory.filter(item => item.query.problem !== values.problem);
-        const updatedHistory = [newHistoryItem, ...filteredHistory].slice(0, 10);
-        try {
-          localStorage.setItem('solution-history', JSON.stringify(updatedHistory));
-        } catch (e) {
-          console.error('Gagal menyimpan riwayat ke localStorage', e);
-        }
-        return updatedHistory;
-      });
-
+      if (firestore && user) {
+        const historyCollection = collection(
+          firestore,
+          'users',
+          user.uid,
+          'solutionSearches'
+        );
+        addDocumentNonBlocking(historyCollection, {
+          query: values,
+          result: apiResult,
+          createdAt: serverTimestamp(),
+        });
+      }
     } catch (error) {
       console.error(error);
       toast({
@@ -105,122 +129,148 @@ export default function SolutionForm() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const clearHistory = () => {
-    setHistory([]);
+  const clearHistory = async () => {
+    if (!firestore || !user || !history) return;
     try {
-        localStorage.removeItem('solution-history');
-        toast({
-            title: 'Riwayat Dihapus',
-            description: 'Riwayat pencarian solusi telah berhasil dihapus.',
-        });
+      const historyCollection = collection(
+        firestore,
+        'users',
+        user.uid,
+        'solutionSearches'
+      );
+      const snapshot = await getDocs(historyCollection);
+      const batch = writeBatch(firestore);
+      snapshot.docs.forEach(doc => {
+        batch.delete(doc.ref);
+      });
+      await batch.commit();
+
+      toast({
+        title: 'Riwayat Dihapus',
+        description: 'Riwayat pencarian solusi telah berhasil dihapus.',
+      });
     } catch (e) {
-        console.error('Gagal menghapus riwayat dari localStorage', e);
-        toast({
-            variant: 'destructive',
-            title: 'Gagal Menghapus Riwayat',
-            description: 'Terjadi kesalahan saat menghapus riwayat.',
-        });
+      console.error('Gagal menghapus riwayat dari Firestore', e);
+      toast({
+        variant: 'destructive',
+        title: 'Gagal Menghapus Riwayat',
+        description: 'Terjadi kesalahan saat menghapus riwayat.',
+      });
     }
   };
 
-
   return (
     <div className="grid grid-cols-1 xl:grid-cols-4 gap-8 items-start">
-        <div className="xl:col-span-3 space-y-8">
-            <Card>
-                <CardContent className="p-6">
-                <Form {...form}>
-                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                    <FormField
-                        control={form.control}
-                        name="problem"
-                        render={({ field }) => (
-                        <FormItem>
-                            <FormLabel>Masalah Pelanggan</FormLabel>
-                            <FormControl>
-                            <Textarea
-                                placeholder="Jelaskan masalah teknis yang dihadapi pelanggan secara rinci..."
-                                {...field}
-                                rows={8}
-                                className="font-code"
-                            />
-                            </FormControl>
-                            <FormMessage />
-                        </FormItem>
-                        )}
-                    />
-                    <Button type="submit" disabled={isLoading} size="lg">
-                        {isLoading ? (
-                        <Loader2 className="animate-spin" />
-                        ) : (
-                        <Wrench />
-                        )}
-                        <span>Hasilkan Solusi</span>
-                    </Button>
-                    </form>
-                </Form>
-                </CardContent>
-            </Card>
+      <div className="xl:col-span-3 space-y-8">
+        <Card>
+          <CardContent className="p-6">
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                <FormField
+                  control={form.control}
+                  name="problem"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Masalah Pelanggan</FormLabel>
+                      <FormControl>
+                        <Textarea
+                          placeholder="Jelaskan masalah teknis yang dihadapi pelanggan secara rinci..."
+                          {...field}
+                          rows={8}
+                          className="font-code"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <Button type="submit" disabled={isLoading} size="lg">
+                  {isLoading ? <Loader2 className="animate-spin" /> : <Wrench />}
+                  <span>Hasilkan Solusi</span>
+                </Button>
+              </form>
+            </Form>
+          </CardContent>
+        </Card>
 
-            {isLoading && <LoadingState />}
+        {isLoading && <LoadingState />}
 
-            {result && !isLoading && (
-                <Card>
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                    <Bot />
-                    <span>Solusi yang Dihasilkan AI</span>
-                    </CardTitle>
-                    <CardDescription>
-                    Langkah-langkah dan penjelasan untuk menyelesaikan masalah.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <div className="space-y-4 text-sm font-code text-foreground/90 whitespace-pre-wrap">
-                    {result.solution}
+        {result && !isLoading && (
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Bot />
+                <span>Solusi yang Dihasilkan AI</span>
+              </CardTitle>
+              <CardDescription>
+                Langkah-langkah dan penjelasan untuk menyelesaikan masalah.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4 text-sm font-code text-foreground/90 whitespace-pre-wrap">
+                {result.solution}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+      </div>
+      <div className="xl:col-span-1">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <History />
+                <span>Riwayat</span>
+              </div>
+              {history && history.length > 0 && (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={clearHistory}
+                  aria-label="Bersihkan Riwayat"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+              )}
+            </CardTitle>
+            <CardDescription>
+              Pencarian terakhir Anda akan muncul di sini.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            {isHistoryLoading ? (
+              <div className="space-y-2">
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-10 w-full" />
+              </div>
+            ) : history && history.length > 0 ? (
+              <div className="space-y-2">
+                {history.map(item => (
+                  <Button
+                    key={item.id}
+                    variant="outline"
+                    className="w-full h-auto justify-start text-left"
+                    onClick={() => restoreFromHistory(item)}
+                  >
+                    <div className="flex flex-col gap-1 py-1 truncate">
+                      <p className="font-semibold text-sm truncate">
+                        {item.query.problem}
+                      </p>
                     </div>
-                </CardContent>
-                </Card>
+                  </Button>
+                ))}
+              </div>
+            ) : (
+              <p className="text-sm text-muted-foreground">
+                {historyError
+                  ? 'Gagal memuat riwayat.'
+                  : 'Tidak ada riwayat.'}
+              </p>
             )}
-        </div>
-        <div className="xl:col-span-1">
-            <Card>
-                <CardHeader>
-                    <CardTitle className="flex items-center justify-between">
-                        <div className='flex items-center gap-2'>
-                            <History />
-                            <span>Riwayat</span>
-                        </div>
-                        {history.length > 0 && (
-                            <Button variant="ghost" size="icon" onClick={clearHistory} aria-label="Bersihkan Riwayat">
-                                <Trash2 className="h-4 w-4" />
-                            </Button>
-                        )}
-                    </CardTitle>
-                    <CardDescription>Pencarian terakhir Anda akan muncul di sini.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    {history.length > 0 ? (
-                        <div className="space-y-2">
-                            {history.map((item) => (
-                                <Button
-                                    key={item.id}
-                                    variant="outline"
-                                    className="w-full h-auto justify-start text-left"
-                                    onClick={() => restoreFromHistory(item)}
-                                >
-                                    <div className="flex flex-col gap-1 py-1 truncate">
-                                        <p className="font-semibold text-sm truncate">{item.query.problem}</p>
-                                    </div>
-                                </Button>
-                            ))}
-                        </div>
-                    ) : (
-                        <p className="text-sm text-muted-foreground">Tidak ada riwayat.</p>
-                    )}
-                </CardContent>
-            </Card>
-        </div>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }

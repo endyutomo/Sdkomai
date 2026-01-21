@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "Product": {
@@ -51,11 +52,98 @@
         "marketPrice",
         "marketTrend"
       ]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user-specific information.",
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "description": "The user's display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "The user's email address."
+        }
+      }
+    },
+    "ProductSearch": {
+      "title": "Product Search",
+      "description": "Represents a single product search history item.",
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "object",
+          "properties": {
+            "description": { "type": "string" },
+            "productName": { "type": "string" },
+            "productCategory": { "type": "string" }
+          },
+          "required": ["description", "productName", "productCategory"]
+        },
+        "result": {
+          "type": "object",
+          "properties": {
+            "summary": { "type": "string" },
+            "recommendedTypes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" },
+                  "price": { "type": "string" },
+                  "technicalSpec": { "type": "string" }
+                },
+                "required": ["name", "price", "technicalSpec"]
+              }
+            },
+            "sources": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          },
+          "required": ["summary"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the search was made."
+        }
+      },
+      "required": ["query", "result", "createdAt"]
+    },
+    "SolutionSearch": {
+      "title": "Solution Search",
+      "description": "Represents a single solution search history item.",
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "object",
+          "properties": {
+            "problem": { "type": "string" }
+          },
+          "required": ["problem"]
+        },
+        "result": {
+          "type": "object",
+          "properties": {
+            "solution": { "type": "string" }
+          },
+          "required": ["solution"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the search was made."
+        }
+      },
+      "required": ["query", "result", "createdAt"]
     }
   },
   "auth": {
     "providers": [
-      "password",
       "anonymous"
     ]
   },
@@ -68,16 +156,39 @@
           "schema": {
             "$ref": "#/backend/entities/Product"
           },
-          "description": "Stores product information including technical specifications, market price, and trends.",
-          "params": [
-            {
-              "name": "productId",
-              "description": "Unique identifier for the product."
-            }
-          ]
+          "description": "Stores product information including technical specifications, market price, and trends."
+        }
+      },
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores user profile information."
+        }
+      },
+      {
+        "path": "/users/{userId}/productSearches/{searchId}",
+        "definition": {
+          "entityName": "ProductSearch",
+          "schema": {
+            "$ref": "#/backend/entities/ProductSearch"
+          },
+          "description": "Stores a user's product search history."
+        }
+      },
+      {
+        "path": "/users/{userId}/solutionSearches/{searchId}",
+        "definition": {
+          "entityName": "SolutionSearch",
+          "schema": {
+            "$ref": "#/backend/entities/SolutionSearch"
+          },
+          "description": "Stores a user's solution search history."
         }
       }
-    ],
-    "reasoning": "The Firestore structure is designed to support the Tech Sales AI Assistant application, focusing on efficient product information retrieval and comparison. It leverages structural segregation by storing all products in a single `products` collection to ensure a homogeneous security posture. This simplifies querying and management. Since all products are managed centrally and there's no user-specific data or ownership, authorization independence isn't directly applicable. Therefore, specific data denormalization or membership maps aren't required in this case. This approach facilitates secure list operations (QAPs) because all documents within the `products` collection share the same access requirements, and no filtering based on user roles or permissions is necessary during listing."
+    ]
   }
 }

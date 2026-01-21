@@ -1,27 +1,3 @@
-/**
- * Core Philosophy: This ruleset implements a public, read-only data model for the application's product catalog.
- * The primary goal is to allow any user or service (like an AI assistant) to freely read and list all product
- * information, supporting the core functionality of the Tech Sales AI Assistant.
- *
- * Data Structure: The entire dataset is stored in a single, top-level collection: `/products`. This flat
- * hierarchy simplifies security and querying.
- *
- * Key Security Decisions:
- * - Public Read Access: All product documents are publicly readable (`get`) and the entire collection is listable (`list`)
- *   by anyone, including unauthenticated users. This is essential for the AI assistant to retrieve product data.
- * - No Client-Side Writes: All write operations (`create`, `update`, `delete`) from client applications are explicitly
- *   denied. This enforces a critical security boundary, ensuring that the product catalog can only be modified
- *   by a trusted backend service using the Firebase Admin SDK. This prevents any user from tampering with product data.
- * - No User-Specific Data: The model contains no user-owned or private data, so there are no rules for ownership or
- *   collaborative access.
- *
- * Denormalization for Authorization: Not applicable. Since there are no user-specific authorization checks,
- * denormalization of ownership or role data is unnecessary. The security model is uniform across the entire collection.
- *
- * Structural Segregation: A single `/products` collection is used to maintain a homogeneous security posture.
- * All documents within this collection share the same public-read, no-write access rules, which simplifies management
- * and prevents accidental exposure of sensitive information.
- */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -39,6 +15,30 @@ service cloud.firestore {
       allow create: if false;
       allow update: if false;
       allow delete: if false;
+    }
+
+    /**
+     * @description User-specific data. Users can only read and write their own data.
+     * @path        /users/{userId}
+     */
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+
+      /**
+       * @description User's search history for products.
+       * @path        /users/{userId}/productSearches/{searchId}
+       */
+      match /productSearches/{searchId} {
+        allow read, write, create, delete: if request.auth != null && request.auth.uid == userId;
+      }
+
+      /**
+       * @description User's search history for solutions.
+       * @path        /users/{userId}/solutionSearches/{searchId}
+       */
+      match /solutionSearches/{searchId} {
+        allow read, write, create, delete: if request.auth != null && request.auth.uid == userId;
+      }
     }
   }
 }

@@ -10,6 +10,7 @@ import {
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
+import { useEffect } from 'react';
 
 import { Icons } from '@/components/icons';
 import {
@@ -27,10 +28,18 @@ import {
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { useSettings } from '@/components/providers';
 import { Skeleton } from './ui/skeleton';
+import { useFirebase, initiateAnonymousSignIn } from '@/firebase';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { settings, isLoaded } = useSettings();
+  const { auth, user, isUserLoading } = useFirebase();
+
+  useEffect(() => {
+    if (auth && !user && !isUserLoading) {
+      initiateAnonymousSignIn(auth);
+    }
+  }, [auth, user, isUserLoading]);
 
   return (
     <TooltipProvider>
