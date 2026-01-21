@@ -1,6 +1,6 @@
 'use client';
 
-import { GitCompareArrows, Info } from 'lucide-react';
+import { GitCompareArrows, Info, Wrench } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -69,6 +69,18 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   <Link href="/compare">
                     <GitCompareArrows />
                     <span>Bandingkan Produk</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  asChild
+                  tooltip="Solusi Teknis"
+                  isActive={pathname === '/solusi'}
+                >
+                  <Link href="/solusi">
+                    <Wrench />
+                    <span>Solusi</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
