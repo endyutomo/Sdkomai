@@ -1,8 +1,9 @@
 'use client';
 
-import { GitCompareArrows, Info, Wrench } from 'lucide-react';
+import { GitCompareArrows, Info, Wrench, Settings } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import Image from 'next/image';
 
 import { Icons } from '@/components/icons';
 import { Button } from '@/components/ui/button';
@@ -16,11 +17,15 @@ import {
   SidebarMenuButton,
   SidebarProvider,
   SidebarTrigger,
+  SidebarFooter,
 } from '@/components/ui/sidebar';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import { useSettings } from '@/components/providers';
+import { Skeleton } from './ui/skeleton';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { settings, isLoaded } = useSettings();
 
   return (
     <TooltipProvider>
@@ -35,12 +40,26 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 asChild
               >
                 <Link href="/">
-                  <Icons.logo className="h-6 w-6 text-primary" />
+                  {isLoaded && settings.logo ? (
+                    <Image
+                      src={settings.logo}
+                      alt="Company Logo"
+                      width={24}
+                      height={24}
+                      className="object-contain rounded-sm"
+                    />
+                  ) : (
+                    <Icons.logo className="h-6 w-6 text-primary" />
+                  )}
                 </Link>
               </Button>
               <div className="flex flex-col">
                 <h2 className="text-lg font-semibold font-headline tracking-tight">
-                  AI Penjualan Teknologi
+                  {isLoaded ? (
+                    settings.companyName
+                  ) : (
+                    <Skeleton className="h-6 w-36" />
+                  )}
                 </h2>
                 <p className="text-xs text-muted-foreground">Asisten</p>
               </div>
@@ -86,6 +105,22 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarContent>
+          <SidebarFooter>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  asChild
+                  tooltip="Pengaturan"
+                  isActive={pathname === '/pengaturan'}
+                >
+                  <Link href="/pengaturan">
+                    <Settings />
+                    <span>Pengaturan</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarFooter>
         </Sidebar>
         <SidebarInset>
           <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:h-16 sm:px-6">

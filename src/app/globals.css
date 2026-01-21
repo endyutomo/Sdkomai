@@ -3,7 +3,8 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
+  :root,
+  :root[data-theme='default'] {
     --background: 225 27% 97%;
     --foreground: 231 20% 25%;
     --card: 0 0% 100%;
@@ -39,7 +40,8 @@
     --sidebar-ring: 231 48% 48%;
   }
 
-  .dark {
+  .dark,
+  .dark[data-theme='default'] {
     --background: 220 13% 10%;
     --foreground: 225 10% 80%;
     --card: 220 13% 12%;
@@ -72,6 +74,36 @@
     --sidebar-accent-foreground: 231 48% 58%;
     --sidebar-border: 220 13% 18%;
     --sidebar-ring: 231 48% 58%;
+  }
+
+  :root[data-theme='green'] {
+    --primary: 142 76% 36%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 142 76% 36%;
+    --sidebar-primary: 142 76% 36%;
+    --sidebar-accent-foreground: 142 76% 36%;
+  }
+  .dark[data-theme='green'] {
+    --primary: 142 66% 46%;
+    --primary-foreground: 0 0% 10%;
+    --ring: 142 66% 46%;
+    --sidebar-primary: 142 66% 46%;
+    --sidebar-accent-foreground: 142 66% 46%;
+  }
+
+  :root[data-theme='orange'] {
+    --primary: 25 95% 53%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 25 95% 53%;
+    --sidebar-primary: 25 95% 53%;
+    --sidebar-accent-foreground: 25 95% 53%;
+  }
+  .dark[data-theme='orange'] {
+    --primary: 25 85% 63%;
+    --primary-foreground: 0 0% 10%;
+    --ring: 25 85% 63%;
+    --sidebar-primary: 25 85% 63%;
+    --sidebar-accent-foreground: 25 85% 63%;
   }
 }
 
