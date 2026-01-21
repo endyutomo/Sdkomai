@@ -46,7 +46,6 @@ const GenerateProductSummaryOutputSchema = z.object({
     ),
   imageUrl: z
     .string()
-    .url()
     .describe(
       "URL gambar produk dari Unsplash. Format: 'https://source.unsplash.com/600x400/?<kata-kunci>'"
     ),
