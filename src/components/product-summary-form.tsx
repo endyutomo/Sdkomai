@@ -36,6 +36,7 @@ import {
 } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from './ui/skeleton';
+import { Textarea } from './ui/textarea';
 
 const productCategories = [
   'networking',
@@ -49,6 +50,9 @@ const productCategories = [
 ] as const;
 
 const formSchema = z.object({
+  description: z
+    .string()
+    .min(1, { message: 'Please provide a description.' }),
   productName: z
     .string()
     .min(2, { message: 'Product name must be at least 2 characters.' }),
@@ -66,6 +70,7 @@ export default function ProductSummaryForm() {
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      description: '',
       productName: '',
       productCategory: 'networking',
     },
@@ -95,6 +100,22 @@ export default function ProductSummaryForm() {
         <CardContent className="p-6">
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+              <FormField
+                control={form.control}
+                name="description"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Description</FormLabel>
+                    <FormControl>
+                      <Textarea
+                        placeholder="e.g., A high-performance, stackable switch for enterprise campus networks."
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
                 <div className="md:col-span-2">
                   <FormField
