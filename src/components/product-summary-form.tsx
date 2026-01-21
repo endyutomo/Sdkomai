@@ -5,7 +5,6 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Bot, Loader2, Search } from 'lucide-react';
-import Image from 'next/image';
 
 import {
   generateProductSummary,
@@ -47,11 +46,6 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Switch } from '@/components/ui/switch';
-import { Label } from '@/components/ui/label';
-import { useSettings } from '@/components/providers';
-import { Icons } from '@/components/icons';
-import { cn } from '@/lib/utils';
 
 const productCategories = [
   'jaringan',
@@ -78,8 +72,6 @@ export default function ProductSummaryForm() {
   const [isLoading, setIsLoading] = useState(false);
   const [summary, setSummary] =
     useState<GenerateProductSummaryOutput | null>(null);
-  const [isImageVisible, setIsImageVisible] = useState(true);
-  const { settings } = useSettings();
   const { toast } = useToast();
 
   const form = useForm<FormValues>({
@@ -94,7 +86,6 @@ export default function ProductSummaryForm() {
   async function onSubmit(values: FormValues) {
     setIsLoading(true);
     setSummary(null);
-    setIsImageVisible(true);
     try {
       const result = await generateProductSummary(values);
       setSummary(result);
@@ -215,119 +206,74 @@ export default function ProductSummaryForm() {
         <div className="space-y-8">
           <Card>
             <CardHeader>
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex-1">
-                  <CardTitle className="flex items-center gap-2">
-                    <Bot />
-                    <span>Ringkasan yang Dihasilkan AI</span>
-                  </CardTitle>
-                  <CardDescription>
-                    Gambaran ringkas tentang detail teknis, rekomendasi tipe, harga
-                    pasar, dan tren.
-                  </CardDescription>
-                </div>
-                <div className="flex items-center space-x-2 pt-1 shrink-0">
-                  <Switch
-                    id="toggle-image"
-                    checked={isImageVisible}
-                    onCheckedChange={setIsImageVisible}
-                  />
-                  <Label htmlFor="toggle-image">Gambar</Label>
-                </div>
-              </div>
+              <CardTitle className="flex items-center gap-2">
+                <Bot />
+                <span>Ringkasan yang Dihasilkan AI</span>
+              </CardTitle>
+              <CardDescription>
+                Gambaran ringkas tentang detail teknis, rekomendasi tipe, harga
+                pasar, dan tren.
+              </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
-                {isImageVisible && (
-                  <div className="md:col-span-1">
-                    {summary.imageUrl ? (
-                      <Image
-                        src={summary.imageUrl}
-                        alt={form.getValues('productName')}
-                        width={600}
-                        height={400}
-                        className="rounded-lg object-cover aspect-[3/2] w-full"
-                        data-ai-hint={summary.imageHint}
-                      />
-                    ) : settings.logo ? (
-                      <Image
-                        src={settings.logo}
-                        alt="Logo Perusahaan"
-                        width={600}
-                        height={400}
-                        className="rounded-lg object-contain aspect-[3/2] w-full p-8 border bg-muted/20"
-                      />
-                    ) : (
-                      <div className="flex items-center justify-center rounded-lg border bg-muted/50 aspect-[3/2] w-full">
-                        <Icons.logo className="h-16 w-16 text-muted-foreground" />
-                      </div>
-                    )}
-                  </div>
-                )}
-                <div
-                  className={cn(
-                    'space-y-4 text-base font-body text-foreground',
-                    isImageVisible ? 'md:col-span-2' : 'md:col-span-3'
-                  )}
-                >
-                  {summary.summary.split('\n').map((paragraph, index) => (
-                    <p key={index}>{paragraph}</p>
-                  ))}
+              <div className="space-y-4 text-base font-body text-foreground">
+                {summary.summary.split('\n').map((paragraph, index) => (
+                  <p key={index}>{paragraph}</p>
+                ))}
 
-                  {summary.recommendedTypes &&
-                    summary.recommendedTypes.length > 0 && (
-                      <div className="mt-6">
-                        <h3 className="text-lg font-semibold mb-2 font-headline">
-                          Rekomendasi Tipe & Harga
-                        </h3>
-                        <Card className="bg-muted/50">
-                          <Table>
-                            <TableHeader>
-                              <TableRow>
-                                <TableHead>Tipe/Model</TableHead>
-                                <TableHead className="text-right">
-                                  Perkiraan Harga
-                                </TableHead>
-                              </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                              {summary.recommendedTypes.map((item, index) => (
-                                <TableRow key={index}>
-                                  <TableCell className="font-medium">
-                                    {item.name}
-                                  </TableCell>
-                                  <TableCell className="text-right font-code">
-                                    {item.price}
-                                  </TableCell>
-                                </TableRow>
-                              ))}
-                            </TableBody>
-                          </Table>
-                        </Card>
-                      </div>
-                    )}
-                  {summary.sources && summary.sources.length > 0 && (
+                {summary.recommendedTypes &&
+                  summary.recommendedTypes.length > 0 && (
                     <div className="mt-6">
                       <h3 className="text-lg font-semibold mb-2 font-headline">
-                        Sumber
+                        Rekomendasi Tipe & Harga
                       </h3>
-                      <ul className="list-disc list-inside space-y-1 text-sm">
-                        {summary.sources.map((source, index) => (
-                          <li key={index}>
-                            <a
-                              href={source}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-primary underline hover:text-primary/80 break-all"
-                            >
-                              {source}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
+                      <Card className="bg-muted/50">
+                        <Table>
+                          <TableHeader>
+                            <TableRow>
+                              <TableHead>Tipe/Model</TableHead>
+                              <TableHead className="text-right">
+                                Perkiraan Harga
+                              </TableHead>
+                            </TableRow>
+                          </TableHeader>
+                          <TableBody>
+                            {summary.recommendedTypes.map((item, index) => (
+                              <TableRow key={index}>
+                                <TableCell className="font-medium">
+                                  {item.name}
+                                </TableCell>
+                                <TableCell className="text-right font-code">
+                                  {item.price}
+                                </TableCell>
+                              </TableRow>
+                            ))}
+                          </TableBody>
+                        </Table>
+                      </Card>
                     </div>
                   )}
-                </div>
+                {summary.sources && summary.sources.length > 0 && (
+                  <div className="mt-6">
+                    <h3 className="text-lg font-semibold mb-2 font-headline">
+                      Sumber
+                    </h3>
+                    <ul className="list-disc list-inside space-y-1 text-sm">
+                      {summary.sources.map((source, index) => (
+                        <li key={index}>
+                          <a
+                            href={source}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-primary underline hover:text-primary/80 break-all"
+                          >
+                            {source}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             </CardContent>
           </Card>
@@ -349,18 +295,13 @@ function LoadingState() {
         <Skeleton className="h-4 w-full max-w-sm" />
       </CardHeader>
       <CardContent>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
-          <div className="md:col-span-1">
-            <Skeleton className="w-full rounded-lg aspect-[3/2]" />
-          </div>
-          <div className="md:col-span-2 space-y-3">
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-[90%]" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-[80%]" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-[85%]" />
-          </div>
+        <div className="space-y-3">
+          <Skeleton className="h-4 w-full" />
+          <Skeleton className="h-4 w-[90%]" />
+          <Skeleton className="h-4 w-full" />
+          <Skeleton className="h-4 w-[80%]" />
+          <Skeleton className="h-4 w-full" />
+          <Skeleton className="h-4 w-[85%]" />
         </div>
       </CardContent>
     </Card>
