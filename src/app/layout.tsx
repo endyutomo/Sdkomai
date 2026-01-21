@@ -3,8 +3,8 @@ import { Toaster } from '@/components/ui/toaster';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Tech Sales AI Assistant',
-  description: 'AI-powered assistant for IT and electronics sales professionals.',
+  title: 'Asisten Penjualan AI Teknologi',
+  description: 'Asisten bertenaga AI untuk para profesional penjualan TI dan elektronik.',
 };
 
 export default function RootLayout({
@@ -13,7 +13,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="id" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link

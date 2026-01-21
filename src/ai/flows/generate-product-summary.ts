@@ -1,26 +1,26 @@
 'use server';
 
 /**
- * @fileOverview An AI agent for generating product summaries.
+ * @fileOverview Agen AI untuk menghasilkan ringkasan produk.
  *
- * - generateProductSummary - A function that generates a summary of a product's technical information, market price, and current trends.
- * - GenerateProductSummaryInput - The input type for the generateProductSummary function.
- * - GenerateProductSummaryOutput - The return type for the generateProductSummary function.
+ * - generateProductSummary - Fungsi yang menghasilkan ringkasan informasi teknis produk, harga pasar, dan tren saat ini.
+ * - GenerateProductSummaryInput - Jenis masukan untuk fungsi generateProductSummary.
+ * - GenerateProductSummaryOutput - Jenis keluaran untuk fungsi generateProductSummary.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const GenerateProductSummaryInputSchema = z.object({
-  productName: z.string().describe('The name of the product to summarize.'),
+  productName: z.string().describe('Nama produk yang akan diringkas.'),
   productCategory: z
     .string()
     .describe(
-      'The category of the product (e.g., networking, data center, drone, security, video wall, videotron).' // Corrected typo here
+      'Kategori produk (misalnya, jaringan, pusat data, drone, keamanan, dinding video, videotron).'
     ),
   description: z
     .string()
-    .describe('A user-provided description of the product.'),
+    .describe('Deskripsi produk yang diberikan oleh pengguna.'),
 });
 export type GenerateProductSummaryInput = z.infer<
   typeof GenerateProductSummaryInputSchema
@@ -30,7 +30,7 @@ const GenerateProductSummaryOutputSchema = z.object({
   summary: z
     .string()
     .describe(
-      'A summary of the product, including technical information, market price, and current trends.'
+      'Ringkasan produk, termasuk informasi teknis, harga pasar, dan tren saat ini.'
     ),
 });
 export type GenerateProductSummaryOutput = z.infer<
@@ -47,13 +47,13 @@ const prompt = ai.definePrompt({
   name: 'generateProductSummaryPrompt',
   input: {schema: GenerateProductSummaryInputSchema},
   output: {schema: GenerateProductSummaryOutputSchema},
-  prompt: `You are a sales assistant expert in IT and electronics. A customer is asking about a product.
+  prompt: `Anda adalah asisten penjualan ahli di bidang IT dan elektronik. Seorang pelanggan bertanya tentang suatu produk.
 
-Description: {{{description}}}
-Product Name: {{productName}}
-Product Category: {{productCategory}}
+Deskripsi: {{{description}}}
+Nama Produk: {{productName}}
+Kategori Produk: {{productCategory}}
 
-Based on the information provided, provide a concise summary that includes basic technical information, the current market price, and recent market trends. Focus on information relevant to a sales conversation.`,
+Berdasarkan informasi yang diberikan, berikan ringkasan singkat yang mencakup informasi teknis dasar, harga pasar saat ini, dan tren pasar terkini. Fokus pada informasi yang relevan dengan percakapan penjualan.`,
 });
 
 const generateProductSummaryFlow = ai.defineFlow(

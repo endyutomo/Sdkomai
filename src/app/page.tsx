@@ -6,11 +6,11 @@ export default function Home() {
     <AppLayout>
       <div className="space-y-2">
         <h1 className="text-3xl font-bold tracking-tight font-headline">
-          Product Information
+          Informasi Produk
         </h1>
         <p className="text-muted-foreground">
-          Quickly retrieve basic technical information, market prices, and
-          current market trends for any IT product.
+          Dapatkan informasi teknis dasar, harga pasar, dan tren pasar terkini
+          untuk produk IT apa pun dengan cepat.
         </p>
       </div>
       <div className="mt-8">

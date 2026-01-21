@@ -39,23 +39,23 @@ import { Skeleton } from './ui/skeleton';
 import { Textarea } from './ui/textarea';
 
 const productCategories = [
-  'networking',
-  'data center',
+  'jaringan',
+  'pusat data',
   'drone',
-  'security',
-  'video wall',
+  'keamanan',
+  'dinding video',
   'videotron',
-  'generic electronics',
-  'other IT',
+  'elektronik umum',
+  'IT lainnya',
 ] as const;
 
 const formSchema = z.object({
   description: z
     .string()
-    .min(1, { message: 'Please provide a description.' }),
+    .min(1, { message: 'Harap berikan deskripsi.' }),
   productName: z
     .string()
-    .min(2, { message: 'Product name must be at least 2 characters.' }),
+    .min(2, { message: 'Nama produk harus minimal 2 karakter.' }),
   productCategory: z.enum(productCategories),
 });
 
@@ -72,7 +72,7 @@ export default function ProductSummaryForm() {
     defaultValues: {
       description: '',
       productName: '',
-      productCategory: 'networking',
+      productCategory: 'jaringan',
     },
   });
 
@@ -86,8 +86,8 @@ export default function ProductSummaryForm() {
       console.error(error);
       toast({
         variant: 'destructive',
-        title: 'An error occurred',
-        description: 'Failed to generate product summary. Please try again.',
+        title: 'Terjadi kesalahan',
+        description: 'Gagal membuat ringkasan produk. Silakan coba lagi.',
       });
     } finally {
       setIsLoading(false);
@@ -105,10 +105,10 @@ export default function ProductSummaryForm() {
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Description</FormLabel>
+                    <FormLabel>Deskripsi</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="e.g., A high-performance, stackable switch for enterprise campus networks."
+                        placeholder="contoh, Switch yang dapat ditumpuk dan berkinerja tinggi untuk jaringan kampus perusahaan."
                         {...field}
                       />
                     </FormControl>
@@ -123,10 +123,10 @@ export default function ProductSummaryForm() {
                     name="productName"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Product Name</FormLabel>
+                        <FormLabel>Nama Produk</FormLabel>
                         <FormControl>
                           <Input
-                            placeholder="e.g., Cisco Catalyst 9300"
+                            placeholder="contoh, Cisco Catalyst 9300"
                             {...field}
                           />
                         </FormControl>
@@ -141,14 +141,14 @@ export default function ProductSummaryForm() {
                     name="productCategory"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Product Category</FormLabel>
+                        <FormLabel>Kategori Produk</FormLabel>
                         <Select
                           onValueChange={field.onChange}
                           defaultValue={field.value}
                         >
                           <FormControl>
                             <SelectTrigger>
-                              <SelectValue placeholder="Select a category" />
+                              <SelectValue placeholder="Pilih kategori" />
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
@@ -175,7 +175,7 @@ export default function ProductSummaryForm() {
                 ) : (
                   <Search />
                 )}
-                <span>Generate Summary</span>
+                <span>Hasilkan Ringkasan</span>
               </Button>
             </form>
           </Form>
@@ -189,11 +189,11 @@ export default function ProductSummaryForm() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Bot />
-              <span>AI Generated Summary</span>
+              <span>Ringkasan yang Dihasilkan AI</span>
             </CardTitle>
             <CardDescription>
-              A concise overview of the product's technical details, market
-              price, and trends.
+              Gambaran ringkas tentang detail teknis produk, harga pasar, dan
+              tren.
             </CardDescription>
           </CardHeader>
           <CardContent>

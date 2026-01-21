@@ -40,9 +40,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               </Button>
               <div className="flex flex-col">
                 <h2 className="text-lg font-semibold font-headline tracking-tight">
-                  Tech Sales AI
+                  AI Penjualan Teknologi
                 </h2>
-                <p className="text-xs text-muted-foreground">Assistant</p>
+                <p className="text-xs text-muted-foreground">Asisten</p>
               </div>
             </div>
           </SidebarHeader>
@@ -51,24 +51,24 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               <SidebarMenuItem>
                 <SidebarMenuButton
                   asChild
-                  tooltip="Product Information"
+                  tooltip="Informasi Produk"
                   isActive={pathname === '/'}
                 >
                   <Link href="/">
                     <Info />
-                    <span>Product Info</span>
+                    <span>Info Produk</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton
                   asChild
-                  tooltip="Compare Products"
+                  tooltip="Bandingkan Produk"
                   isActive={pathname === '/compare'}
                 >
                   <Link href="/compare">
                     <GitCompareArrows />
-                    <span>Compare Products</span>
+                    <span>Bandingkan Produk</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>

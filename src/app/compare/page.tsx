@@ -6,11 +6,11 @@ export default function ProductComparisonPage() {
     <AppLayout>
       <div className="space-y-2">
         <h1 className="text-3xl font-bold tracking-tight font-headline">
-          Product Comparison
+          Perbandingan Produk
         </h1>
         <p className="text-muted-foreground">
-          Compare two products side-by-side with an AI-powered analysis of
-          their specifications and market position.
+          Bandingkan dua produk secara berdampingan dengan analisis spesifikasi
+          dan posisi pasar mereka yang didukung AI.
         </p>
       </div>
       <div className="mt-8">

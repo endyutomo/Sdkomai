@@ -33,10 +33,10 @@ import { Skeleton } from './ui/skeleton';
 const formSchema = z.object({
   product1: z
     .string()
-    .min(10, { message: 'Please provide some details for Product 1.' }),
+    .min(10, { message: 'Harap berikan beberapa detail untuk Produk 1.' }),
   product2: z
     .string()
-    .min(10, { message: 'Please provide some details for Product 2.' }),
+    .min(10, { message: 'Harap berikan beberapa detail untuk Produk 2.' }),
   marketData: z.string().optional(),
 });
 
@@ -66,8 +66,8 @@ export default function ProductComparisonForm() {
       console.error(error);
       toast({
         variant: 'destructive',
-        title: 'An error occurred',
-        description: 'Failed to generate product comparison. Please try again.',
+        title: 'Terjadi kesalahan',
+        description: 'Gagal membuat perbandingan produk. Silakan coba lagi.',
       });
     } finally {
       setIsLoading(false);
@@ -86,10 +86,10 @@ export default function ProductComparisonForm() {
                   name="product1"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Product 1</FormLabel>
+                      <FormLabel>Produk 1</FormLabel>
                       <FormControl>
                         <Textarea
-                          placeholder="Name and key specs of the first product..."
+                          placeholder="Nama dan spesifikasi utama produk pertama..."
                           {...field}
                           rows={6}
                           className="font-code"
@@ -104,10 +104,10 @@ export default function ProductComparisonForm() {
                   name="product2"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Product 2</FormLabel>
+                      <FormLabel>Produk 2</FormLabel>
                       <FormControl>
                         <Textarea
-                          placeholder="Name and key specs of the second product..."
+                          placeholder="Nama dan spesifikasi utama produk kedua..."
                           {...field}
                           rows={6}
                           className="font-code"
@@ -123,10 +123,10 @@ export default function ProductComparisonForm() {
                 name="marketData"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Market Data (Optional)</FormLabel>
+                    <FormLabel>Data Pasar (Opsional)</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="Optional market data to consider..."
+                        placeholder="Data pasar opsional untuk dipertimbangkan..."
                         {...field}
                         rows={3}
                         className="font-code"
@@ -142,7 +142,7 @@ export default function ProductComparisonForm() {
                 ) : (
                   <GitCompareArrows />
                 )}
-                <span>Compare Products</span>
+                <span>Bandingkan Produk</span>
               </Button>
             </form>
           </Form>
@@ -157,10 +157,11 @@ export default function ProductComparisonForm() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Bot />
-                <span>Comparison Summary</span>
+                <span>Ringkasan Perbandingan</span>
               </CardTitle>
               <CardDescription>
-                A detailed breakdown of pros, cons, and differences.
+                Perincian mendetail tentang kelebihan, kekurangan, dan
+                perbedaan.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -175,10 +176,10 @@ export default function ProductComparisonForm() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-primary">
                 <Sparkles />
-                <span>Recommendation</span>
+                <span>Rekomendasi</span>
               </CardTitle>
               <CardDescription className="text-primary/80">
-                AI-powered sales suggestion.
+                Saran penjualan yang didukung AI.
               </CardDescription>
             </CardHeader>
             <CardContent>

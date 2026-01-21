@@ -3,26 +3,26 @@
 'use server';
 
 /**
- * @fileOverview An AI-powered product comparison tool for sales representatives.
+ * @fileOverview Alat perbandingan produk yang didukung AI untuk perwakilan penjualan.
  *
- * - compareProducts - A function that compares products based on technical specs and market data.
- * - CompareProductsInput - The input type for the compareProducts function.
- * - CompareProductsOutput - The return type for the compareProducts function.
+ * - compareProducts - Fungsi yang membandingkan produk berdasarkan spesifikasi teknis dan data pasar.
+ * - CompareProductsInput - Jenis masukan untuk fungsi compareProducts.
+ * - CompareProductsOutput - Jenis keluaran untuk fungsi compareProducts.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const CompareProductsInputSchema = z.object({
-  product1: z.string().describe('The name and key specifications of the first product.'),
-  product2: z.string().describe('The name and key specifications of the second product.'),
-  marketData: z.string().optional().describe('Optional market data to consider in the comparison.'),
+  product1: z.string().describe('Nama dan spesifikasi utama produk pertama.'),
+  product2: z.string().describe('Nama dan spesifikasi utama produk kedua.'),
+  marketData: z.string().optional().describe('Data pasar opsional untuk dipertimbangkan dalam perbandingan.'),
 });
 export type CompareProductsInput = z.infer<typeof CompareProductsInputSchema>;
 
 const CompareProductsOutputSchema = z.object({
-  comparisonSummary: z.string().describe('A detailed comparison of the two products, including pros and cons of each.'),
-  recommendation: z.string().describe('A recommendation based on the comparison, considering the market data if provided.'),
+  comparisonSummary: z.string().describe('Perbandingan mendetail dari kedua produk, termasuk kelebihan dan kekurangan masing-masing.'),
+  recommendation: z.string().describe('Rekomendasi berdasarkan perbandingan, dengan mempertimbangkan data pasar jika disediakan.'),
 });
 export type CompareProductsOutput = z.infer<typeof CompareProductsOutputSchema>;
 
@@ -34,16 +34,16 @@ const compareProductsPrompt = ai.definePrompt({
   name: 'compareProductsPrompt',
   input: {schema: CompareProductsInputSchema},
   output: {schema: CompareProductsOutputSchema},
-  prompt: `You are an AI assistant helping sales representatives compare two products.
+  prompt: `Anda adalah asisten AI yang membantu perwakilan penjualan membandingkan dua produk.
 
-  Product 1: {{{product1}}}
-  Product 2: {{{product2}}}
+  Produk 1: {{{product1}}}
+  Produk 2: {{{product2}}}
 
   {{#if marketData}}
-  Market Data: {{{marketData}}}
+  Data Pasar: {{{marketData}}}
   {{/if}}
 
-  Provide a detailed comparison of the two products, including the pros and cons of each.  Based on this comparison, provide a recommendation.
+  Berikan perbandingan mendetail dari kedua produk, termasuk kelebihan dan kekurangan masing-masing. Berdasarkan perbandingan ini, berikan rekomendasi.
 `,
 });
 
