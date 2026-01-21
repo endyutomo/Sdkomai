@@ -32,6 +32,17 @@ const GenerateProductSummaryOutputSchema = z.object({
     .describe(
       'Ringkasan produk, termasuk informasi teknis, harga pasar, dan tren saat ini.'
     ),
+  imageUrl: z
+    .string()
+    .url()
+    .describe(
+      "URL gambar placeholder untuk produk dari picsum.photos. Format: 'https://picsum.photos/seed/{seedId}/600/400'"
+    ),
+  imageHint: z
+    .string()
+    .describe(
+      "Petunjuk pencarian gambar (satu atau dua kata) untuk produk. Contoh: 'network switch'."
+    ),
 });
 export type GenerateProductSummaryOutput = z.infer<
   typeof GenerateProductSummaryOutputSchema
@@ -53,7 +64,11 @@ Deskripsi: {{{description}}}
 Nama Produk: {{productName}}
 Kategori Produk: {{productCategory}}
 
-Berdasarkan informasi yang diberikan, berikan ringkasan singkat yang mencakup informasi teknis dasar, harga pasar saat ini, dan tren pasar terkini. Fokus pada informasi yang relevan dengan percakapan penjualan.`,
+Berdasarkan informasi yang diberikan, berikan ringkasan singkat yang mencakup informasi teknis dasar, harga pasar saat ini, dan tren pasar terkini. Fokus pada informasi yang relevan dengan percakapan penjualan.
+
+Selain ringkasan, berikan juga:
+1.  URL gambar placeholder untuk produk tersebut. Gunakan format: 'https://picsum.photos/seed/<nomor acak>/600/400'.
+2.  Petunjuk gambar (satu atau dua kata kunci) yang relevan untuk produk tersebut yang dapat digunakan untuk mencari gambar di Unsplash.`,
 });
 
 const generateProductSummaryFlow = ai.defineFlow(

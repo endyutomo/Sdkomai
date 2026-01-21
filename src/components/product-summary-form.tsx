@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Bot, Loader2, Search } from 'lucide-react';
+import Image from 'next/image';
 
 import {
   generateProductSummary,
@@ -186,7 +187,7 @@ export default function ProductSummaryForm() {
       {isLoading && <LoadingState />}
 
       {summary && !isLoading && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="space-y-8">
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -199,10 +200,22 @@ export default function ProductSummaryForm() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="space-y-4 text-sm font-code text-foreground/90">
-                {summary.summary.split('\n').map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
-                ))}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+                <div className="md:col-span-1">
+                  <Image
+                    src={summary.imageUrl}
+                    alt={form.getValues('productName')}
+                    width={600}
+                    height={400}
+                    className="rounded-lg object-cover aspect-[3/2] w-full"
+                    data-ai-hint={summary.imageHint}
+                  />
+                </div>
+                <div className="md:col-span-2 space-y-4 text-base font-body text-foreground">
+                  {summary.summary.split('\n').map((paragraph, index) => (
+                    <p key={index}>{paragraph}</p>
+                  ))}
+                </div>
               </div>
             </CardContent>
           </Card>
@@ -223,12 +236,20 @@ function LoadingState() {
         </CardTitle>
         <Skeleton className="h-4 w-full max-w-sm" />
       </CardHeader>
-      <CardContent className="space-y-4">
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="h-4 w-[80%]" />
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="h-4 w-[90%]" />
+      <CardContent>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+          <div className="md:col-span-1">
+            <Skeleton className="w-full rounded-lg aspect-[3/2]" />
+          </div>
+          <div className="md:col-span-2 space-y-3">
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-[90%]" />
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-[80%]" />
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-[85%]" />
+          </div>
+        </div>
       </CardContent>
     </Card>
   );
